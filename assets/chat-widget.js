@@ -45,9 +45,27 @@
   let log = [];
   let session = store ? store.getItem(KEY_SESSION) : null;
 
+  /* ------------------------------------------------------------ robot face */
+  // One SVG face used for the launcher, the header and the message avatars.
+  // Blinking, glancing and the thinking/happy expressions are all done in CSS.
+  const robot = (cls = '') => `<svg viewBox="0 0 48 48" class="rb ${cls}" aria-hidden="true" focusable="false">
+    <g class="rb__head">
+      <path class="rb__stem" d="M24 6.5v4.5"/>
+      <circle class="rb__ant" cx="24" cy="5" r="2.6"/>
+      <rect class="rb__ear" x="3.6" y="21" width="4.4" height="10" rx="2.2"/>
+      <rect class="rb__ear" x="40" y="21" width="4.4" height="10" rx="2.2"/>
+      <rect class="rb__shell" x="7.5" y="11" width="33" height="29" rx="11"/>
+      <rect class="rb__visor" x="11.5" y="16.5" width="25" height="15" rx="7.5"/>
+      <g class="rb__look"><g class="rb__eyes">
+        <rect class="rb__eye" x="16.3" y="20.6" width="5" height="7" rx="2.5"/>
+        <rect class="rb__eye" x="26.7" y="20.6" width="5" height="7" rx="2.5"/>
+      </g></g>
+      <rect class="rb__mouth" x="20" y="34.4" width="8" height="2" rx="1"/>
+    </g>
+  </svg>`;
+
   /* ------------------------------------------------------------------ icons */
   const ICON = {
-    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="pchat__icon-chat"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="pchat__icon-close"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     reset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>',
@@ -64,7 +82,7 @@
     </div>
     <section class="pchat__panel" id="pchat-panel" role="dialog" aria-modal="false" aria-labelledby="pchat-name" data-lenis-prevent>
       <header class="pchat__head">
-        <div class="pchat__avatar" aria-hidden="true">${CFG.initials}</div>
+        <div class="pchat__avatar" aria-hidden="true">${robot()}</div>
         <div class="pchat__title">
           <p class="pchat__name" id="pchat-name"></p>
           <p class="pchat__status"><span class="pchat__status-dot"></span><span class="pchat__status-text">Connecting…</span></p>
@@ -83,7 +101,7 @@
       </footer>
     </section>
     <button class="pchat__launcher" type="button" aria-controls="pchat-panel" aria-expanded="false" aria-label="Open the portfolio AI assistant">
-      ${ICON.chat}${ICON.close}<span class="pchat__badge" hidden></span>
+      ${robot('pchat__icon-chat')}${ICON.close}<span class="pchat__badge" hidden></span>
     </button>`;
 
   const $ = s => root.querySelector(s);
@@ -156,7 +174,7 @@
     if (item.type === 'msg') {
       el = document.createElement('div');
       el.className = `pchat__msg pchat__msg--${item.role === 'user' ? 'user' : 'bot'}${item.error ? ' pchat__msg--error' : ''}`;
-      el.innerHTML = (item.role === 'user' ? '' : `<span class="pchat__mini-avatar" aria-hidden="true">${esc(CFG.initials)}</span>`)
+      el.innerHTML = (item.role === 'user' ? '' : `<span class="pchat__mini-avatar" aria-hidden="true">${robot()}</span>`)
         + `<div class="pchat__bubble">${item.role === 'user' ? `<p>${esc(item.text).replace(/\n/g, '<br>')}</p>` : md(item.text)}</div>`;
     } else if (item.type === 'quick') {
       el = document.createElement('div');
@@ -253,8 +271,8 @@
 
   function showTyping() {
     const el = document.createElement('div');
-    el.className = 'pchat__msg pchat__msg--bot';
-    el.innerHTML = `<span class="pchat__mini-avatar" aria-hidden="true">${esc(CFG.initials)}</span><div class="pchat__bubble pchat__typing" aria-label="Assistant is typing"><i></i><i></i><i></i></div>`;
+    el.className = 'pchat__msg pchat__msg--bot pchat__typing-row';
+    el.innerHTML = `<span class="pchat__mini-avatar" aria-hidden="true">${robot()}</span><div class="pchat__bubble pchat__typing" aria-label="Assistant is typing"><i></i><i></i><i></i></div>`;
     body.appendChild(el);
     scrollDown();
     return el;
@@ -270,6 +288,7 @@
     text = String(text || '').trim();
     if (!text || busy) return;
     busy = true; updateSend();
+    setMood('thinking');
     clearQuick();
     add({ type: 'msg', role: 'user', text });
     const typing = showTyping();
@@ -304,7 +323,16 @@
     } finally {
       if (typing.isConnected) typing.remove();
       busy = false; updateSend();
+      setMood('happy');
     }
+  }
+
+  let moodTimer = 0;
+  function setMood(mood) {
+    root.classList.remove('is-thinking', 'is-happy');
+    clearTimeout(moodTimer);
+    if (mood) root.classList.add('is-' + mood);
+    if (mood === 'happy') moodTimer = setTimeout(() => root.classList.remove('is-happy'), 1800);
   }
 
   function updateSend() {

@@ -37,7 +37,9 @@
   content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid rgba(255, 51, 71, .55);
   animation: pchat-ring 2.6s ease-out infinite;
 }
-.pchat__launcher svg { width: 26px; height: 26px; transition: transform .45s var(--c-ease), opacity .3s; }
+.pchat__launcher svg { width: 26px; height: 26px; }
+.pchat__launcher .rb { width: 42px; height: 42px; }
+.pchat__launcher svg { transition: transform .45s var(--c-ease), opacity .3s; }
 .pchat__launcher .pchat__icon-close { position: absolute; opacity: 0; transform: rotate(-90deg) scale(.6); }
 .pchat.is-open .pchat__launcher .pchat__icon-chat { opacity: 0; transform: rotate(90deg) scale(.6); }
 .pchat.is-open .pchat__launcher .pchat__icon-close { opacity: 1; transform: none; }
@@ -201,6 +203,42 @@
   .pchat__tip { bottom: 70px; }
 }
 @media (max-width: 520px) { html.pchat-lock, html.pchat-lock body { overflow: hidden; } }
+
+/* Robot face ---------------------------------------------------------------- */
+.rb { overflow: visible; }
+.pchat__avatar .rb { width: 36px; height: 36px; }
+.pchat__mini-avatar .rb { width: 22px; height: 22px; }
+.rb * { transform-box: fill-box; transform-origin: center; }
+.rb__stem { fill: none; stroke: #d7d7df; stroke-width: 1.8; stroke-linecap: round; }
+.rb__ant { fill: #fff; filter: drop-shadow(0 0 2.5px #ff3347) drop-shadow(0 0 1px #fff); animation: rb-ant 1.8s ease-in-out infinite; }
+.rb__ear { fill: #bfc0ca; }
+.rb__shell { fill: #f2f2f6; stroke: rgba(0,0,0,.12); stroke-width: .8; }
+.rb__visor { fill: #0b0b0f; }
+.rb__eye { fill: #ff3b4f; filter: drop-shadow(0 0 2px rgba(255,51,71,.95)); }
+.rb__mouth { fill: #a3a3ae; transition: transform .3s var(--c-ease), fill .3s; }
+.rb__eyes { animation: rb-blink 4.6s infinite; transition: transform .3s var(--c-ease); }
+.rb__look { animation: rb-look 7.5s ease-in-out infinite; }
+.pchat__launcher .rb__head { animation: rb-bob 3.4s ease-in-out infinite; }
+/* Hover on the launcher: a friendly squint */
+.pchat__launcher:hover .rb__eyes { animation: none; transform: scaleY(.45); }
+.pchat__launcher:hover .rb__mouth { transform: scaleX(1.35); fill: #ff3347; }
+/* Thinking while a reply is on its way */
+.pchat.is-thinking .pchat__avatar .rb__look { animation: rb-think 1.6s ease-in-out infinite; }
+.pchat.is-thinking .pchat__avatar .rb__mouth,
+.pchat__typing-row .rb__mouth { animation: rb-talk .45s ease-in-out infinite alternate; }
+.pchat.is-thinking .pchat__avatar .rb__ant { animation-duration: .5s; }
+/* Happy for a moment after answering */
+.pchat.is-happy .pchat__avatar .rb__eyes { animation: none; transform: scaleY(.4); }
+.pchat.is-happy .pchat__avatar .rb__mouth { transform: scaleX(1.45); fill: #ff3347; }
+/* Keep the small message avatars calm: blink only */
+.pchat__mini-avatar .rb__look, .pchat__mini-avatar .rb__ant { animation: none; }
+.pchat__mini-avatar .rb__stem { stroke-width: 2.2; }
+@keyframes rb-blink { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.1); } }
+@keyframes rb-look { 0%, 18%, 100% { transform: none; } 26%, 40% { transform: translateX(-2.2px); } 52%, 66% { transform: translateX(2.2px); } 74% { transform: none; } }
+@keyframes rb-think { 0%, 100% { transform: translate(-1.6px, -1.4px); } 50% { transform: translate(1.6px, -1.4px); } }
+@keyframes rb-talk { from { transform: scaleX(.45); } to { transform: scaleX(1.2); } }
+@keyframes rb-ant { 50% { opacity: .35; } }
+@keyframes rb-bob { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-1.2px) rotate(-4deg); } 65% { transform: translateY(.6px) rotate(3deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .pchat *, .pchat *::before, .pchat *::after { animation: none !important; transition-duration: .001ms !important; }

@@ -1,0 +1,3 @@
+# Secrets and installed dependencies: never commit
+api/config.php
+api/vendor/

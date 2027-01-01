@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/chat-widget.css">
 <style>
 /* ==========================================================================
    Tokens
@@ -129,8 +130,8 @@ button, input, textarea { font: inherit; color: inherit; }
 /* shimmer plays once when its block scrolls in, instead of repainting forever */
 .is-in .accent, .accent.is-in { animation: text-shimmer 2.6s var(--ease) .3s 1 both; }
 @keyframes text-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
-.section { position: relative; padding: clamp(90px, 12vw, 150px) 0; }
-.section-head { max-width: 760px; margin-bottom: clamp(44px, 6vw, 70px); }
+.section { position: relative; padding: clamp(56px, 7vw, 96px) 0; }
+.section-head { max-width: 760px; margin-bottom: clamp(30px, 4vw, 48px); }
 
 /* ==========================================================================
    Buttons
@@ -272,8 +273,8 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .float-card small { display: block; font-family: var(--mono); font-size: 11px; color: var(--dim); font-weight: 400; }
 .float-card__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--red-soft); color: var(--red); border: 1px solid rgba(255,51,71,.3); font-family: var(--mono); font-size: 12px; }
-.float-card--a { top: 14%; left: -2%; }
-.float-card--b { bottom: 16%; right: -2%; animation-delay: -3.5s; }
+.float-card--a { top: 3%; left: 0; }
+.float-card--b { bottom: 4%; right: 0; animation-delay: -3.5s; }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 .scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--dim); text-transform: uppercase; }
 .scroll-cue__line { width: 1px; height: 40px; background: linear-gradient(var(--red), transparent); position: relative; overflow: hidden; }
@@ -332,7 +333,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .stat__value { font-size: clamp(2rem, 3.5vw, 2.7rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
 .stat__value sup { font-size: .45em; color: var(--red); vertical-align: top; margin-left: 2px; }
 .stat__label { margin-top: 10px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
-.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
 .principle { padding: 26px; }
 .principle__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--red); background: var(--red-soft); border: 1px solid rgba(255,51,71,.28); margin-bottom: 18px; }
 .principle__icon .icon { width: 22px; height: 22px; }
@@ -342,7 +343,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ==========================================================================
    Projects
    ========================================================================== */
-.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .project { display: flex; flex-direction: column; overflow: hidden; }
 .project--featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr .85fr; }
 .project__media { position: relative; aspect-ratio: 16 / 10; margin: 10px 10px 0; border-radius: calc(var(--radius) - 8px); overflow: hidden; background: #0a0a0c; border: 1px solid var(--line); }
@@ -360,11 +361,44 @@ button, input, textarea { font: inherit; color: inherit; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tags li { padding: 5px 11px; border-radius: 8px; font-family: var(--mono); font-size: 12px; color: #e9dfe0; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
 .tags li.hot { color: var(--red-3); border-color: rgba(255,51,71,.35); background: var(--red-soft); }
+.project__actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+.pbtn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 12px;
+  font-size: 14.5px; font-weight: 600; border: 1px solid var(--line-strong); background: rgba(255,255,255,.03); color: var(--text);
+  transition: transform .35s var(--ease-out), border-color .25s, background-color .25s, box-shadow .35s;
+}
+.pbtn .icon { width: 16px; height: 16px; }
+.pbtn:hover { transform: translateY(-2px); border-color: rgba(255,51,71,.55); background: var(--red-soft); }
+.pbtn--primary { border-color: transparent; color: #fff; background: linear-gradient(135deg, #ff4456, var(--red-2)); box-shadow: 0 10px 24px -12px var(--red-glow); }
+.pbtn--primary:hover { background: linear-gradient(135deg, #ff4456, var(--red-2)); box-shadow: 0 16px 30px -12px rgba(255,51,71,.7); }
+.pbtn.is-disabled { pointer-events: none; color: var(--dim); background: transparent; border: 1px dashed var(--line-strong); box-shadow: none; }
 .project__link { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-weight: 600; font-size: 15px; color: var(--text); }
 .project__link .icon-arrow { transition: transform .35s var(--ease-out); color: var(--red); }
 .project__link span { background: linear-gradient(var(--red), var(--red)) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease-out); }
 .project__link:hover span { background-size: 100% 1px; }
 .project__link:hover .icon-arrow { transform: translate(3px, -3px); }
+
+/* Art: AI restaurant chat */
+.art__layer.chatmock { --depth: 8px; left: 50%; top: 50%; width: min(330px, 78%); margin: 0; transform: translate3d(calc(-50% + var(--px, 0) * 8px), calc(-50% + var(--py, 0) * 8px), 0);
+  display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 18px; background: rgba(14,14,18,.92); border: 1px solid var(--line-strong); box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 40px -20px var(--red-glow); }
+.chatmock__head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.chatmock__head b { display: block; font-size: 13.5px; }
+.chatmock__head small { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.chatmock__head small i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.chatmock__av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-family: var(--mono); font-size: 11px; color: #fff; background: linear-gradient(145deg, var(--red), var(--red-2)); }
+.chatmock__msg { max-width: 86%; padding: 8px 11px; border-radius: 12px 12px 12px 4px; font-size: 12px; line-height: 1.45; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.chatmock__msg--user { align-self: flex-end; border-radius: 12px 12px 4px 12px; color: #fff; border: 0; background: linear-gradient(135deg, #ff4456, var(--red-2)); }
+.chatmock__msg--ok { border-color: rgba(61,220,151,.4); background: rgba(61,220,151,.08); }
+.chatmock__msg--ok b { color: #9ff0c9; font-family: var(--mono); font-weight: 500; }
+.sync { position: absolute; display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 11px; font-size: 11.5px; font-family: var(--mono); color: var(--muted); background: rgba(16,16,20,.94); border: 1px solid var(--line-strong); box-shadow: 0 14px 30px -14px rgba(0,0,0,.9); white-space: nowrap; }
+.sync--tool { --depth: 20px; top: 7%; left: 5%; color: var(--red-3); border-color: rgba(255,51,71,.4); }
+.sync--sheet { --depth: 24px; right: 4%; top: 30%; }
+.sync--mail { --depth: 16px; right: 7%; bottom: 9%; }
+.sync__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+.sync__icon { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; color: var(--red-3); background: var(--red-soft); }
+.sync__icon .icon { width: 13px; height: 13px; }
+.sync__icon--sheet { background: linear-gradient(#1f9d55, #15803d); position: relative; }
+.sync__icon--sheet::after { content: ""; position: absolute; inset: 5px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 2px; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)) 50% 50% / 100% 1.5px no-repeat, linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)) 50% 50% / 1.5px 100% no-repeat; }
 
 /* Art: shared */
 .art { position: absolute; inset: 0; }
@@ -452,16 +486,51 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ==========================================================================
    Skills
    ========================================================================== */
-.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.skill { padding: 30px; display: flex; flex-direction: column; gap: 18px; }
+.skills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.skill { grid-column: span 2; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+.skill:nth-child(4), .skill:nth-child(5) { grid-column: span 3; }
 .skill__head { display: flex; align-items: center; gap: 14px; }
-.skill__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--red); background: var(--red-soft); border: 1px solid rgba(255,51,71,.28); box-shadow: 0 0 24px -8px var(--red-glow); }
-.skill__icon .icon { width: 22px; height: 22px; }
-.skill__title { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
-.skill__sub { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
-.skill__text { margin: 0; color: var(--muted); font-size: 15.5px; }
-.skill .tags li { font-size: 12.5px; padding: 6px 12px; }
-.skill--wide { grid-column: 1 / -1; }
+.skill__icon {
+  position: relative; display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 15px; color: #fff;
+  background: linear-gradient(145deg, #ff5566, var(--red-2) 60%, #6b0413);
+  box-shadow: 0 14px 26px -12px var(--red-glow), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -6px 12px rgba(0,0,0,.25);
+  transform: perspective(300px) rotateX(10deg) rotateY(-12deg); transition: transform .6s var(--ease-out);
+}
+.skill__icon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255,255,255,.35), transparent 45%); pointer-events: none; }
+.card:hover .skill__icon { transform: perspective(300px) rotateX(0) rotateY(0) translateY(-3px) scale(1.05); }
+.skill__icon .icon { width: 24px; height: 24px; }
+.skill__title { margin: 0; font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.2; }
+.skill__sub { margin: 2px 0 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.skill__text { margin: 0; color: var(--muted); font-size: 15px; }
+.skill .tags li { font-size: 12px; padding: 5px 10px; }
+.meter { margin-top: auto; padding-top: 6px; }
+.meter__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 12.5px; color: var(--dim); font-family: var(--mono); letter-spacing: .04em; }
+.meter__head b { color: var(--red-3); font-weight: 500; }
+.meter__bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.meter__bar i { height: 5px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; position: relative; }
+.meter__bar i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--red-2), var(--red-3)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s var(--ease-out); transition-delay: calc(var(--i) * .12s + .3s); box-shadow: 0 0 10px var(--red-glow); }
+.is-in .meter__bar i.on::after, .no-reveal .meter__bar i.on::after { transform: scaleX(1); }
+.skills-more-wrap { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.skills-toggle .icon-chevron { transition: transform .4s var(--ease-out); }
+.skills-toggle[aria-expanded="true"] .icon-chevron { transform: rotate(180deg); }
+.skills-more { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 22px; border-radius: var(--radius); border: 1px dashed var(--line-strong); background: rgba(255,255,255,.015); animation: rise .5s var(--ease-out); }
+.skills-more[hidden] { display: none; }
+.skills-more__group h3 { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--red-3); }
+
+/* ==========================================================================
+   Services
+   ========================================================================== */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.service { padding: 24px; }
+.service__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 12px; color: var(--red); background: var(--red-soft); border: 1px solid rgba(255,51,71,.28); transition: transform .5s var(--ease-out), background-color .3s, color .3s; }
+.service__icon .icon { width: 21px; height: 21px; }
+.card:hover .service__icon { transform: translateY(-3px) rotate(-6deg); background: var(--red); color: #fff; }
+.service h3 { margin: 0 0 6px; font-size: 1.08rem; letter-spacing: -.02em; }
+.service p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.service--hot .service__icon { background: var(--red); color: #fff; box-shadow: 0 0 24px -6px var(--red-glow); }
+.services__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 22px; padding: 22px 26px; border-radius: var(--radius); border: 1px solid rgba(255,51,71,.25); background: linear-gradient(100deg, rgba(255,51,71,.1), rgba(255,255,255,.015) 60%); }
+.services__cta p { margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
+.services__cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ==========================================================================
    Journey (timeline)
@@ -597,10 +666,26 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ==========================================================================
    Footer
    ========================================================================== */
-.footer { padding: 60px 0 40px; border-top: 1px solid var(--line); margin-top: clamp(60px, 8vw, 100px); }
-.footer__big { font-size: clamp(3rem, 12vw, 10rem); font-weight: 800; letter-spacing: -.06em; line-height: .85; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); user-select: none; margin: 0 0 40px; font-variation-settings: "opsz" 96; }
-.footer__big span { -webkit-text-stroke: 1px rgba(255,51,71,.5); }
-.footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; color: var(--dim); font-size: 14.5px; }
+.footer { position: relative; padding: 8px 0 32px; }
+.footer__cta {
+  position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+  padding: clamp(26px, 4vw, 44px); border-radius: 28px; border: 1px solid rgba(255,51,71,.28);
+  background: linear-gradient(110deg, rgba(255,51,71,.16), rgba(20,20,24,.9) 55%), #0d0d10;
+  box-shadow: 0 40px 80px -50px rgba(255,51,71,.55), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.footer__cta-glow { position: absolute; width: 380px; height: 380px; right: -120px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,51,71,.35), transparent 65%); pointer-events: none; }
+.footer__cta-title { margin: 12px 0 0; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; }
+.footer__cta-actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+.footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 32px; padding: 52px 0 10px; }
+.footer__brand p { margin: 16px 0 18px; max-width: 34ch; color: var(--muted); font-size: 15px; }
+.footer__col h3 { margin: 6px 0 16px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer__col a, .footer__col span { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 15px; transition: color .25s, transform .35s var(--ease-out); }
+.footer__col a:hover { color: var(--text); transform: translateX(3px); }
+.footer__col .icon { width: 16px; height: 16px; color: var(--red); flex: none; }
+.footer__big { font-size: clamp(3rem, 13vw, 11rem); font-weight: 800; letter-spacing: -.06em; line-height: .85; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.1); user-select: none; margin: 34px 0 20px; text-align: center; white-space: nowrap; font-variation-settings: "opsz" 96; }
+.footer__big span { -webkit-text-stroke: 1px rgba(255,51,71,.45); }
+.footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
 .to-top { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); transition: color .25s; }
 .to-top:hover { color: var(--text); }
 .to-top .icon { transform: rotate(-45deg); color: var(--red); }
@@ -625,6 +710,14 @@ button, input, textarea { font: inherit; color: inherit; }
   .project--featured .project__media { min-height: 0; aspect-ratio: 16 / 10; margin: 10px 10px 0; }
   .project--featured .project__body { padding: 26px 28px 28px; }
   .contact__grid { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: repeat(2, 1fr); }
+  .projects .project:last-child { grid-column: 1 / -1; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .skill, .skill:nth-child(4) { grid-column: auto; }
+  .skill:nth-child(5) { grid-column: 1 / -1; }
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .skills-more { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
   .nav__links, .nav__cta { display: none; }
@@ -642,7 +735,8 @@ button, input, textarea { font: inherit; color: inherit; }
   .nav__menu .nav__links a::after { left: auto; right: 16px; top: 50%; bottom: auto; transform: translateY(-50%) scale(0); }
   .nav__menu .nav__links a.is-active::after { transform: translateY(-50%) scale(1); }
   .nav__menu .nav__cta { display: flex; width: 100%; margin-top: 8px; }
-  .projects, .skills { grid-template-columns: 1fr; }
+  .projects, .skills, .services { grid-template-columns: 1fr; }
+  .projects .project:last-child, .skill:nth-child(5) { grid-column: auto; }
   .principles { grid-template-columns: 1fr; }
 }
 @media (min-width: 861px) { .nav__menu { display: contents; } .nav__menu .nav__cta-wrap { display: none; } }
@@ -668,6 +762,12 @@ button, input, textarea { font: inherit; color: inherit; }
   .form__submit { width: 100%; }
   .crop__bar { width: 220px; margin-left: -110px; }
   .contact__panel { border-radius: 24px; }
+  .skills-more { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; gap: 26px; padding-top: 40px; }
+  .footer__cta-actions .btn, .services__cta-actions .btn { flex: 1 1 100%; }
+  .sync--sheet { top: 22%; }
+  .art__layer.chatmock { width: 84%; }
+  .project__actions .pbtn { flex: 1 1 auto; justify-content: center; }
 }
 
 /* Reduced motion: keep the design, drop the movement */
@@ -699,6 +799,12 @@ button, input, textarea { font: inherit; color: inherit; }
   <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" class="icon-stroke"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" class="icon-stroke"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" class="icon-stroke"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 .7-.7a4 4 0 0 0-5-5L3 10.6 10.6 3l4.1 3.3z" class="icon-stroke"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" class="icon-stroke"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z" class="icon-stroke"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v4" class="icon-stroke"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z" class="icon-stroke"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" class="icon-stroke"/><path d="M8 16v-4M12 16V8M16 16v-6" class="icon-stroke"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0" class="icon-stroke"/><path d="m12 14 4-5" class="icon-stroke"/><circle cx="12" cy="14" r="1.6" class="icon-stroke"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" class="icon-stroke"/><path d="M11 18.5h2" class="icon-stroke"/></symbol>
 </svg>
 
@@ -726,8 +832,9 @@ button, input, textarea { font: inherit; color: inherit; }
       <div class="nav__menu" id="nav-menu">
         <ul class="nav__links">
           <li><a href="#about">About</a></li>
-          <li><a href="#work">Work</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#journey">Journey</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -796,10 +903,10 @@ button, input, textarea { font: inherit; color: inherit; }
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
     <div class="marquee__group">
-      <span class="marquee__item">HTML5</span><span class="marquee__item">CSS3</span><span class="marquee__item">JavaScript</span><span class="marquee__item">PHP</span><span class="marquee__item">Laravel</span><span class="marquee__item">MySQL</span><span class="marquee__item">jQuery &amp; AJAX</span><span class="marquee__item">PWA</span><span class="marquee__item">Claude Code</span><span class="marquee__item">Git &amp; GitHub</span>
+      <span class="marquee__item">HTML5</span><span class="marquee__item">CSS3</span><span class="marquee__item">JavaScript</span><span class="marquee__item">PHP</span><span class="marquee__item">Laravel</span><span class="marquee__item">MySQL</span><span class="marquee__item">AI Chatbots</span><span class="marquee__item">Google Sheets API</span><span class="marquee__item">REST APIs</span><span class="marquee__item">Bootstrap</span><span class="marquee__item">Claude Code</span><span class="marquee__item">Git &amp; GitHub</span>
     </div>
     <div class="marquee__group">
-      <span class="marquee__item">HTML5</span><span class="marquee__item">CSS3</span><span class="marquee__item">JavaScript</span><span class="marquee__item">PHP</span><span class="marquee__item">Laravel</span><span class="marquee__item">MySQL</span><span class="marquee__item">jQuery &amp; AJAX</span><span class="marquee__item">PWA</span><span class="marquee__item">Claude Code</span><span class="marquee__item">Git &amp; GitHub</span>
+      <span class="marquee__item">HTML5</span><span class="marquee__item">CSS3</span><span class="marquee__item">JavaScript</span><span class="marquee__item">PHP</span><span class="marquee__item">Laravel</span><span class="marquee__item">MySQL</span><span class="marquee__item">AI Chatbots</span><span class="marquee__item">Google Sheets API</span><span class="marquee__item">REST APIs</span><span class="marquee__item">Bootstrap</span><span class="marquee__item">Claude Code</span><span class="marquee__item">Git &amp; GitHub</span>
     </div>
   </div>
 </div>
@@ -819,7 +926,7 @@ button, input, textarea { font: inherit; color: inherit; }
       </div>
       <div class="stats">
         <div class="card stat reveal" data-tilt style="--d:.05s"><div class="stat__value">2025<sup>→</sup></div><div class="stat__label">Professional developer at MJCODERS since May 2025</div></div>
-        <div class="card stat reveal" data-tilt style="--d:.1s"><div class="stat__value">3</div><div class="stat__label">Featured projects: a PWA and two full-stack sites</div></div>
+        <div class="card stat reveal" data-tilt style="--d:.1s"><div class="stat__value">4</div><div class="stat__label">Featured projects, including an AI-powered restaurant assistant</div></div>
         <div class="card stat reveal" data-tilt style="--d:.15s"><div class="stat__value">7<sup>th</sup></div><div class="stat__label">Semester, BS Software Engineering</div></div>
         <div class="card stat reveal" data-tilt style="--d:.2s"><div class="stat__value">Daily</div><div class="stat__label">AI-assisted workflow for building &amp; debugging</div></div>
       </div>
@@ -845,18 +952,122 @@ button, input, textarea { font: inherit; color: inherit; }
   </div>
 </section>
 
+<!-- ================= SKILLS ================= -->
+<!--
+  Proficiency meters: set data-level on each skill card to match your real experience.
+    1 = Learning · 2 = Working knowledge · 3 = Proficient · 4 = Advanced
+  Leave data-level="" to hide the meter for that card.
+-->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="num">02</span> Expertise</span>
+      <h2 class="h2" id="skills-title">My Skills &amp; <span class="accent">Expertise.</span></h2>
+      <p class="lead">Five areas I work across, from pixel-perfect frontends to AI features and automations.</p>
+    </div>
+    <div class="skills">
+      <article class="card skill reveal" data-tilt data-level="3">
+        <div class="skill__head">
+          <div class="skill__icon"><svg class="icon"><use href="#i-layout"/></svg></div>
+          <div><h3 class="skill__title">Frontend Development</h3><p class="skill__sub">interfaces people enjoy using</p></div>
+        </div>
+        <p class="skill__text">Responsive, accessible interfaces that feel right on every screen, built from design to working UI.</p>
+        <ul class="tags"><li class="hot">HTML5</li><li class="hot">CSS3</li><li class="hot">JavaScript</li><li>Bootstrap</li><li>Responsive Web Design</li><li>UI/UX Implementation</li></ul>
+      </article>
+      <article class="card skill reveal" data-tilt data-level="2" style="--d:.06s">
+        <div class="skill__head">
+          <div class="skill__icon"><svg class="icon"><use href="#i-db"/></svg></div>
+          <div><h3 class="skill__title">Backend Development</h3><p class="skill__sub">logic, data &amp; structure</p></div>
+        </div>
+        <p class="skill__text">Server-side PHP, MySQL databases and Laravel's MVC structure for clean, maintainable apps.</p>
+        <ul class="tags"><li class="hot">PHP</li><li class="hot">MySQL</li><li class="hot">Laravel</li><li>REST APIs</li><li>Database Management</li><li>Server-side Development</li></ul>
+      </article>
+      <article class="card skill reveal" data-tilt data-level="2" style="--d:.12s">
+        <div class="skill__head">
+          <div class="skill__icon"><svg class="icon"><use href="#i-spark"/></svg></div>
+          <div><h3 class="skill__title">AI &amp; ML Integration</h3><p class="skill__sub">smart features, grounded in data</p></div>
+        </div>
+        <p class="skill__text">AI chatbots that answer from real data and take actions through tool calling, like the restaurant assistant.</p>
+        <ul class="tags"><li class="hot">AI API Integration</li><li class="hot">AI Chatbots</li><li>Prompt Engineering</li><li>AI Tool Calling</li><li>Conversational AI</li><li>Intelligent Automation</li></ul>
+      </article>
+      <article class="card skill reveal" data-tilt data-level="2">
+        <div class="skill__head">
+          <div class="skill__icon"><svg class="icon"><use href="#i-plug"/></svg></div>
+          <div><h3 class="skill__title">Automation &amp; Integrations</h3><p class="skill__sub">work that runs itself</p></div>
+        </div>
+        <p class="skill__text">Connecting websites to the tools a business already uses, so bookings, leads and emails flow automatically.</p>
+        <ul class="tags"><li class="hot">Google Sheets API</li><li class="hot">Email Automation</li><li>Workflow Automation</li><li>Third-party APIs</li><li>AJAX</li><li>Webhooks</li></ul>
+      </article>
+      <article class="card skill reveal" data-tilt data-level="2" style="--d:.06s">
+        <div class="skill__head">
+          <div class="skill__icon"><svg class="icon"><use href="#i-tool"/></svg></div>
+          <div><h3 class="skill__title">Tools &amp; Professional Dev</h3><p class="skill__sub">how the work gets done</p></div>
+        </div>
+        <p class="skill__text">Version control, API testing, debugging and deployment: the workflow behind reliable releases.</p>
+        <ul class="tags"><li class="hot">Git &amp; GitHub</li><li class="hot">VS Code</li><li>Postman</li><li>Debugging &amp; Testing</li><li>Database Design</li><li>Website Deployment</li></ul>
+      </article>
+    </div>
+
+    <div class="skills-more-wrap reveal">
+      <button class="btn btn-ghost skills-toggle" type="button" aria-expanded="false" aria-controls="skills-more">
+        <span>View all skills</span> <svg class="icon icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" class="icon-stroke"/></svg>
+      </button>
+      <div class="skills-more" id="skills-more" hidden>
+        <div class="skills-more__group"><h3>Frontend</h3><ul class="tags"><li>jQuery</li><li>Progressive Web Apps</li><li>Cross-device testing</li></ul></div>
+        <div class="skills-more__group"><h3>Backend</h3><ul class="tags"><li>MVC Architecture</li><li>Blade Templates</li><li>CRUD Operations</li><li>Form Handling &amp; Validation</li><li>Composer</li></ul></div>
+        <div class="skills-more__group"><h3>AI</h3><ul class="tags"><li>Claude API (Anthropic)</li><li>Claude Code</li><li>AI-assisted debugging</li></ul></div>
+        <div class="skills-more__group"><h3>Integrations</h3><ul class="tags"><li>PHPMailer / SMTP</li><li>Google service accounts</li><li>JSON</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= WORK ================= -->
+<!-- Project links: set them in PROJECT_LINKS in the script at the bottom of this page. -->
 <section class="section" id="work" aria-labelledby="work-title">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><span class="num">02</span> Selected work</span>
+      <span class="eyebrow"><span class="num">03</span> Selected work</span>
       <h2 class="h2" id="work-title">Projects I've <span class="accent">built &amp; shipped.</span></h2>
-      <p class="lead">From an installable image tool to a full restaurant site built twice, once in plain PHP and once in Laravel.</p>
+      <p class="lead">From an AI assistant that takes real bookings to an installable image tool and a restaurant site built twice.</p>
     </div>
 
     <div class="projects">
-      <!-- Project 1 -->
-      <article class="card project project--featured reveal" data-tilt data-tilt-max="4">
+      <!-- Featured project -->
+      <article class="card project project--featured reveal" data-tilt data-tilt-max="3">
+        <div class="project__media" aria-hidden="true">
+          <div class="art">
+            <div class="art-bg-grid"></div>
+            <div class="art__layer chatmock">
+              <div class="chatmock__head"><span class="chatmock__av">SE</span><div><b>Restaurant AI</b><small><i></i> Online</small></div></div>
+              <div class="chatmock__msg chatmock__msg--user">Table for 4 tomorrow at 8 pm?</div>
+              <div class="chatmock__msg">8:00 PM is available ✓ May I have your name and phone number?</div>
+              <div class="chatmock__msg chatmock__msg--user">Ali, 0300 1234567</div>
+              <div class="chatmock__msg chatmock__msg--ok">Booked! Reference <b>SE-4821</b></div>
+            </div>
+            <div class="art__layer sync sync--tool"><span class="sync__dot"></span>check_table_availability()</div>
+            <div class="art__layer sync sync--sheet"><span class="sync__icon sync__icon--sheet"></span>Row added · Reservations</div>
+            <div class="art__layer sync sync--mail"><span class="sync__icon"><svg class="icon"><use href="#i-mail"/></svg></span>Email sent</div>
+          </div>
+        </div>
+        <div class="project__body">
+          <div class="project__meta"><span><span class="num">01</span> / Featured · AI product</span><span>PHP + AI</span></div>
+          <h3 class="project__title">AI-Powered Restaurant Assistant</h3>
+          <p class="project__desc">An intelligent restaurant platform with an AI chatbot that answers menu questions, takes table reservations through conversation, and syncs bookings to Google Sheets and email notifications automatically.</p>
+          <ul class="project__points">
+            <li>Menu answers come from the live MySQL menu through AI tool calling, never from guesswork.</li>
+            <li>Conversational bookings with availability checks, a summary and confirmation before saving.</li>
+            <li>Every booking syncs to Google Sheets and email through an automation queue with retries.</li>
+          </ul>
+          <ul class="tags"><li class="hot">PHP</li><li>MySQL</li><li>JavaScript</li><li>HTML/CSS</li><li class="hot">AI API</li><li class="hot">Google Sheets API</li><li>SMTP</li></ul>
+          <div class="project__actions" data-project="restaurant-ai">
+            <a class="pbtn pbtn--primary" data-link="demo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg><span>Live demo</span></a>
+            <a class="pbtn" data-link="repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card project reveal" data-tilt>
         <div class="project__media" aria-hidden="true">
           <div class="art">
             <div class="art-bg-grid"></div>
@@ -867,7 +1078,7 @@ button, input, textarea { font: inherit; color: inherit; }
           </div>
         </div>
         <div class="project__body">
-          <div class="project__meta"><span><span class="num">01</span> / Progressive Web App</span><span>AI-assisted</span></div>
+          <div class="project__meta"><span><span class="num">02</span> / PWA</span><span>AI-assisted</span></div>
           <h3 class="project__title">Image Cropper</h3>
           <p class="project__desc">A responsive image-cropping tool that installs like a native app.</p>
           <ul class="project__points">
@@ -876,12 +1087,14 @@ button, input, textarea { font: inherit; color: inherit; }
             <li>Sharpened my JavaScript, UI/UX and debugging skills by building features step by step.</li>
           </ul>
           <ul class="tags"><li class="hot">PWA</li><li>JavaScript</li><li>HTML/CSS</li><li class="hot">AI-assisted</li></ul>
-          <a class="project__link" href="https://github.com/grim33706-eng" target="_blank" rel="noopener noreferrer"><span>View on GitHub</span> <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></a>
+          <div class="project__actions" data-project="image-cropper">
+            <a class="pbtn pbtn--primary" data-link="demo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg><span>Live demo</span></a>
+            <a class="pbtn" data-link="repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span></a>
+          </div>
         </div>
       </article>
 
-      <!-- Project 2 -->
-      <article class="card project reveal" data-tilt>
+      <article class="card project reveal" data-tilt style="--d:.08s">
         <div class="project__media" aria-hidden="true">
           <div class="art">
             <div class="art-bg-grid"></div>
@@ -898,16 +1111,18 @@ button, input, textarea { font: inherit; color: inherit; }
           </div>
         </div>
         <div class="project__body">
-          <div class="project__meta"><span><span class="num">02</span> / Full-stack website</span><span>PHP</span></div>
+          <div class="project__meta"><span><span class="num">03</span> / Full-stack</span><span>PHP</span></div>
           <h3 class="project__title">Restaurant Website</h3>
           <p class="project__desc">A full restaurant site with menu presentation, a food catalog and contact forms, with the backend logic and database in PHP and MySQL.</p>
           <ul class="tags"><li class="hot">PHP</li><li>MySQL</li><li>JavaScript</li><li>Responsive</li></ul>
-          <a class="project__link" href="https://github.com/grim33706-eng" target="_blank" rel="noopener noreferrer"><span>View on GitHub</span> <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></a>
+          <div class="project__actions" data-project="restaurant-php">
+            <a class="pbtn pbtn--primary" data-link="demo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg><span>Live demo</span></a>
+            <a class="pbtn" data-link="repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span></a>
+          </div>
         </div>
       </article>
 
-      <!-- Project 3 -->
-      <article class="card project reveal" data-tilt style="--d:.08s">
+      <article class="card project reveal" data-tilt style="--d:.16s">
         <div class="project__media" aria-hidden="true">
           <div class="art">
             <div class="art-bg-grid"></div>
@@ -927,58 +1142,45 @@ button, input, textarea { font: inherit; color: inherit; }
           </div>
         </div>
         <div class="project__body">
-          <div class="project__meta"><span><span class="num">03</span> / Framework rebuild</span><span>Laravel</span></div>
-          <h3 class="project__title">Restaurant Website, rebuilt in Laravel</h3>
+          <div class="project__meta"><span><span class="num">04</span> / Rebuild</span><span>Laravel</span></div>
+          <h3 class="project__title">Restaurant Website in Laravel</h3>
           <p class="project__desc">The same site rebuilt in Laravel to learn MVC properly: routing, controllers, models and Blade views, with the database layer in MySQL.</p>
           <ul class="tags"><li class="hot">Laravel</li><li>MVC</li><li>MySQL</li><li>Blade</li></ul>
-          <a class="project__link" href="https://github.com/grim33706-eng" target="_blank" rel="noopener noreferrer"><span>View on GitHub</span> <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></a>
+          <div class="project__actions" data-project="restaurant-laravel">
+            <a class="pbtn pbtn--primary" data-link="demo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg><span>Live demo</span></a>
+            <a class="pbtn" data-link="repo" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span></a>
+          </div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= SKILLS ================= -->
-<section class="section" id="skills" aria-labelledby="skills-title">
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><span class="num">03</span> Toolkit</span>
-      <h2 class="h2" id="skills-title">The stack I <span class="accent">work with.</span></h2>
-      <p class="lead">Front to back, plus the AI tools that make me faster.</p>
+      <span class="eyebrow"><span class="num">04</span> Services</span>
+      <h2 class="h2" id="services-title">How I can <span class="accent">help you.</span></h2>
+      <p class="lead">From a fast business site to an AI assistant that works for your customers around the clock.</p>
     </div>
-    <div class="skills">
-      <article class="card skill reveal" data-tilt>
-        <div class="skill__head">
-          <div class="skill__icon"><svg class="icon"><use href="#i-layout"/></svg></div>
-          <div><h3 class="skill__title">Frontend</h3><p class="skill__sub">interfaces people enjoy using</p></div>
-        </div>
-        <p class="skill__text">Responsive, accessible layouts and interactive UI, from static pages to installable PWAs.</p>
-        <ul class="tags"><li class="hot">HTML5</li><li class="hot">CSS3</li><li class="hot">JavaScript</li><li>jQuery</li><li>AJAX</li><li>Responsive Design</li><li>PWA</li></ul>
-      </article>
-      <article class="card skill reveal" data-tilt style="--d:.08s">
-        <div class="skill__head">
-          <div class="skill__icon"><svg class="icon"><use href="#i-db"/></svg></div>
-          <div><h3 class="skill__title">Backend</h3><p class="skill__sub">logic, data &amp; structure</p></div>
-        </div>
-        <p class="skill__text">Server-side PHP, database-driven CRUD apps, and Laravel's MVC structure for cleaner, scalable code.</p>
-        <ul class="tags"><li class="hot">PHP</li><li class="hot">Laravel</li><li class="hot">MySQL</li><li>MVC</li><li>CRUD</li><li>Forms &amp; Validation</li></ul>
-      </article>
-      <article class="card skill reveal" data-tilt>
-        <div class="skill__head">
-          <div class="skill__icon"><svg class="icon"><use href="#i-spark"/></svg></div>
-          <div><h3 class="skill__title">AI-Assisted Development</h3><p class="skill__sub">build faster, learn deeper</p></div>
-        </div>
-        <p class="skill__text">I use AI coding assistants for code generation, debugging and learning, and review everything they produce before it ships.</p>
-        <ul class="tags"><li class="hot">Claude</li><li class="hot">Claude Code</li><li>AI code review</li><li>Prompting</li></ul>
-      </article>
-      <article class="card skill reveal" data-tilt style="--d:.08s">
-        <div class="skill__head">
-          <div class="skill__icon"><svg class="icon"><use href="#i-tool"/></svg></div>
-          <div><h3 class="skill__title">Tools &amp; Workflow</h3><p class="skill__sub">how the work gets done</p></div>
-        </div>
-        <p class="skill__text">Version control, a tuned editor, and a methodical approach to tracking down bugs.</p>
-        <ul class="tags"><li class="hot">Git</li><li class="hot">GitHub</li><li>VS Code</li><li>Debugging</li><li>Problem Solving</li></ul>
-      </article>
+    <div class="services">
+      <article class="card service reveal" data-tilt data-tilt-max="5"><div class="service__icon"><svg class="icon"><use href="#i-layout"/></svg></div><h3>Custom Website Development</h3><p>Business, portfolio and restaurant websites built from scratch around your goals.</p></article>
+      <article class="card service reveal" data-tilt data-tilt-max="5" style="--d:.05s"><div class="service__icon"><svg class="icon"><use href="#i-phone"/></svg></div><h3>Responsive Frontend</h3><p>Clean, mobile-friendly interfaces in HTML, CSS, JavaScript and Bootstrap.</p></article>
+      <article class="card service reveal" data-tilt data-tilt-max="5" style="--d:.1s"><div class="service__icon"><svg class="icon"><use href="#i-code"/></svg></div><h3>PHP Backend Development</h3><p>Server-side logic, forms, authentication and business rules in PHP and Laravel.</p></article>
+      <article class="card service reveal" data-tilt data-tilt-max="5"><div class="service__icon"><svg class="icon"><use href="#i-db"/></svg></div><h3>MySQL Database Integration</h3><p>Database design and integration for data-driven sites and CRUD applications.</p></article>
+      <article class="card service service--hot reveal" data-tilt data-tilt-max="5" style="--d:.05s"><div class="service__icon"><svg class="icon"><use href="#i-chat"/></svg></div><h3>AI Chatbot Development</h3><p>Chatbots that answer from your real data and take actions like bookings, with AI tool calling.</p></article>
+      <article class="card service reveal" data-tilt data-tilt-max="5" style="--d:.1s"><div class="service__icon"><svg class="icon"><use href="#i-plug"/></svg></div><h3>API Integration</h3><p>Connect your site to third-party services and REST APIs, reliably.</p></article>
+      <article class="card service reveal" data-tilt data-tilt-max="5"><div class="service__icon"><svg class="icon"><use href="#i-bolt"/></svg></div><h3>Business Process Automation</h3><p>Google Sheets sync, email notifications and workflows that remove manual work.</p></article>
+      <article class="card service reveal" data-tilt data-tilt-max="5" style="--d:.05s"><div class="service__icon"><svg class="icon"><use href="#i-chart"/></svg></div><h3>Admin Dashboards</h3><p>Simple, secure dashboards to manage content, orders, bookings or users.</p></article>
+      <article class="card service reveal" data-tilt data-tilt-max="5" style="--d:.1s"><div class="service__icon"><svg class="icon"><use href="#i-gauge"/></svg></div><h3>Maintenance &amp; Optimization</h3><p>Bug fixes, speed and responsiveness improvements for existing websites.</p></article>
+    </div>
+    <div class="services__cta reveal">
+      <p>Not sure what you need, or how long it would take?</p>
+      <div class="services__cta-actions">
+        <button class="btn btn-primary" type="button" data-chat="I want to build a website.">Plan it with my AI assistant <svg class="icon"><use href="#i-chat"/></svg></button>
+        <button class="btn btn-ghost" type="button" data-chat="How long will my project take?">Estimate my project</button>
+      </div>
     </div>
   </div>
 </section>
@@ -987,7 +1189,7 @@ button, input, textarea { font: inherit; color: inherit; }
 <section class="section" id="journey" aria-labelledby="journey-title">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><span class="num">04</span> Journey</span>
+      <span class="eyebrow"><span class="num">05</span> Journey</span>
       <h2 class="h2" id="journey-title">Where I've been, <span class="accent">where I'm going.</span></h2>
     </div>
     <div class="timeline" id="timeline">
@@ -1025,7 +1227,7 @@ button, input, textarea { font: inherit; color: inherit; }
       <div class="contact__beam" aria-hidden="true"></div>
       <div class="contact__grid">
         <div class="contact__intro">
-          <span class="eyebrow"><span class="num">05</span> Contact</span>
+          <span class="eyebrow"><span class="num">06</span> Contact</span>
           <h2 class="h2" id="contact-title">Have a role or a project? <span class="accent">Let's talk.</span></h2>
           <p class="lead">I'm open to developer roles, freelance websites and web apps, and AI-powered builds. Send a message and I'll get back to you.</p>
 
@@ -1125,14 +1327,52 @@ button, input, textarea { font: inherit; color: inherit; }
 <!-- ================= FOOTER ================= -->
 <footer class="footer">
   <div class="container">
-    <p class="footer__big" aria-hidden="true">Awais<span>Ali</span></p>
-    <div class="footer__row">
-      <span>© <span id="year">2027</span> Awais Ali. Designed &amp; built by hand, with AI as co-pilot.</span>
-      <div class="social-row">
-        <a class="social" href="https://www.linkedin.com/in/awais-ali-86aa2b3a1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon"><use href="#i-linkedin"/></svg></a>
-        <a class="social" href="https://github.com/grim33706-eng" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon"><use href="#i-github"/></svg></a>
-        <a class="social" href="mailto:engineerawaius@gmail.com" aria-label="Send an email"><svg class="icon"><use href="#i-mail"/></svg></a>
+    <div class="footer__cta reveal">
+      <div class="footer__cta-glow" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow">Let's work together</span>
+        <h2 class="footer__cta-title">Have a project in mind? <span class="accent">Let's build it.</span></h2>
       </div>
+      <div class="footer__cta-actions">
+        <a href="#contact" class="btn btn-primary">Start a project <svg class="icon icon-arrow"><use href="#i-arrow"/></svg></a>
+        <button class="btn btn-ghost" type="button" data-chat="I want to build a website.">Ask my AI assistant</button>
+      </div>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="brand" aria-label="Awais Ali — back to top"><span class="brand__mark">AA</span><span class="brand__name">Awais Ali <span>/ dev</span></span></a>
+        <p>Web developer building responsive websites, PHP &amp; Laravel apps and AI-powered features, from Multan, Pakistan.</p>
+        <span class="status"><span class="status__dot"></span> Available for roles &amp; freelance</span>
+      </div>
+      <nav class="footer__col" aria-label="Footer">
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Custom websites</a></li><li><a href="#services">PHP &amp; Laravel backends</a></li>
+          <li><a href="#services">AI chatbots</a></li><li><a href="#services">Automation &amp; APIs</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="mailto:engineerawaius@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>engineerawaius@<wbr>gmail.com</a></li>
+          <li><a href="https://github.com/grim33706-eng" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
+          <li><a href="Awais_Ali_CV.pdf" download><svg class="icon"><use href="#i-download"/></svg>Download CV</a></li>
+          <li><span><svg class="icon"><use href="#i-pin"/></svg>Multan, Pakistan · PKT</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__big" aria-hidden="true">Awais<span>Ali</span></p>
+    <div class="footer__bottom">
+      <span>© <span id="year">2027</span> Awais Ali. Designed &amp; built by hand, with AI as co-pilot.</span>
       <a href="#top" class="to-top">Back to top <svg class="icon icon-stroke"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -1157,6 +1397,62 @@ button, input, textarea { font: inherit; color: inherit; }
 
   /* ---------------- Year ---------------- */
   $('#year').textContent = new Date().getFullYear();
+
+  /* ---------------- Project links ----------------
+     Fill these in when links are ready. Empty = the button shows "coming soon". */
+  const PROJECT_LINKS = {
+    'restaurant-ai':      { demo: '', repo: '' },
+    'image-cropper':      { demo: '', repo: 'https://github.com/grim33706-eng' },
+    'restaurant-php':     { demo: '', repo: 'https://github.com/grim33706-eng' },
+    'restaurant-laravel': { demo: '', repo: 'https://github.com/grim33706-eng' },
+  };
+  $$('.project__actions').forEach(group => {
+    const links = PROJECT_LINKS[group.dataset.project] || {};
+    $$('[data-link]', group).forEach(a => {
+      const url = links[a.dataset.link];
+      if (url) { a.href = url; return; }
+      a.classList.add('is-disabled');
+      a.setAttribute('aria-disabled', 'true');
+      a.removeAttribute('target');
+      $('span', a).textContent = a.dataset.link === 'demo' ? 'Demo soon' : 'Repo soon';
+      a.title = 'Link coming soon';
+    });
+  });
+
+  /* ---------------- Skill proficiency meters (data-level on each card) ---------------- */
+  const LEVELS = ['', 'Learning', 'Working knowledge', 'Proficient', 'Advanced'];
+  $$('.skill[data-level]').forEach(card => {
+    const level = Math.max(0, Math.min(4, parseInt(card.dataset.level, 10) || 0));
+    if (!level) return;
+    const meter = document.createElement('div');
+    meter.className = 'meter';
+    meter.setAttribute('role', 'img');
+    meter.setAttribute('aria-label', `Proficiency: ${LEVELS[level]} (${level} of 4)`);
+    meter.innerHTML = `<div class="meter__head"><span>Proficiency</span><b>${LEVELS[level]}</b></div>
+      <div class="meter__bar">${[0, 1, 2, 3].map(i => `<i style="--i:${i}" class="${i < level ? 'on' : ''}"></i>`).join('')}</div>`;
+    card.appendChild(meter);
+  });
+  if (reduceMotion.matches) document.documentElement.classList.add('no-reveal');
+
+  /* ---------------- View all skills ---------------- */
+  const skillsToggle = $('.skills-toggle');
+  if (skillsToggle) {
+    skillsToggle.addEventListener('click', () => {
+      const more = $('#skills-more');
+      const open = more.hidden;
+      more.hidden = !open;
+      skillsToggle.setAttribute('aria-expanded', String(open));
+      $('span', skillsToggle).textContent = open ? 'Show fewer skills' : 'View all skills';
+    });
+  }
+
+  /* ---------------- Buttons that open the AI assistant ---------------- */
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-chat]');
+    if (!btn) return;
+    if (window.PortfolioChat) window.PortfolioChat.send(btn.dataset.chat);
+    else document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  });
 
   /* ---------------- Nav: scrolled state, progress, parallax ---------------- */
   const nav = $('#nav');
@@ -1237,7 +1533,7 @@ button, input, textarea { font: inherit; color: inherit; }
       links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['top', 'about', 'work', 'skills', 'journey', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) sectionObs.observe(el); });
+  ['top', 'about', 'skills', 'work', 'services', 'journey', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) sectionObs.observe(el); });
 
   /* ---------------- Reveal on scroll ---------------- */
   const revealObs = new IntersectionObserver(entries => {
@@ -1572,14 +1868,31 @@ button, input, textarea { font: inherit; color: inherit; }
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
-        const res = await fetch(CONFIG.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...data, _subject: `Portfolio: ${data.topic} from ${data.name}`, _template: 'table', _replyto: data.email }),
-          signal: ctrl.signal,
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || !(json.success === true || json.success === 'true')) throw new Error(json.message || 'Request failed');
+        // 1) The portfolio's own PHP API (stores in MySQL + emails), when it's online.
+        let sent = false;
+        const api = window.PortfolioAPI;
+        if (api && await api.ready) {
+          const r = await fetch(api.base + 'contact.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ ...data, _honey: form.elements._honey.value }),
+            signal: ctrl.signal,
+          });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok && j.ok) sent = true;
+          else if (r.status === 422 || r.status === 429) throw new Error(j.error || 'Request failed');
+        }
+        // 2) Otherwise (e.g. on GitHub Pages), relay through FormSubmit.
+        if (!sent) {
+          const res = await fetch(CONFIG.formEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ ...data, _subject: `Portfolio: ${data.topic} from ${data.name}`, _template: 'table', _replyto: data.email }),
+            signal: ctrl.signal,
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !(json.success === true || json.success === 'true')) throw new Error(json.message || 'Request failed');
+        }
         showStatus('success', `<strong>Message sent, thank you ${data.name.split(' ')[0].replace(/[<>&"]/g, '')}!</strong> I'll reply to ${data.email.replace(/[<>&"]/g, '')} soon.`);
         form.reset();
         count.textContent = '0 / 2000';
@@ -1593,5 +1906,11 @@ button, input, textarea { font: inherit; color: inherit; }
   }
 })();
 </script>
+<script>
+  // Chat widget settings. If the API lives on another domain (e.g. this page on
+  // GitHub Pages), set apiBase to its full URL, e.g. 'https://api.example.com/api/'.
+  window.PORTFOLIO_CHAT = { apiBase: 'api/', knowledgeUrl: 'data/knowledge.json' };
+</script>
+<script src="assets/chat-widget.js" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Awais Ali — Web Developer · PHP, Laravel &amp; AI-Assisted Development</title>
 <meta name="description" content="Awais Ali — Web Developer from Multan, Pakistan. I build responsive websites and web apps with HTML, CSS, JavaScript, PHP and Laravel, using AI tools to ship faster and cleaner.">
-<meta name="theme-color" content="#060607">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Awais Ali — Web Developer">
 <meta property="og:description" content="Responsive websites and web apps with PHP, Laravel and an AI-assisted workflow.">
@@ -20,7 +20,7 @@
    Tokens
    ========================================================================== */
 :root {
-  --bg: #060607;
+  --bg: #000;
   --bg-elev: #0d0d10;
   --panel: rgba(20, 20, 24, 0.55);
   --panel-solid: #111114;
@@ -83,28 +83,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
 .icon { width: 1.1em; height: 1.1em; flex: none; fill: currentColor; }
 .icon-stroke { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-/* Ambient background */
-.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.backdrop__grid {
-  position: absolute; inset: -2px;
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-          mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-}
-.backdrop__glow {
-  position: absolute; border-radius: 50%;
-  will-change: transform;
-}
-.backdrop__glow--a { width: 900px; height: 900px; top: -420px; right: -260px; background: radial-gradient(circle, rgba(255,51,71,.20), transparent 62%); }
-.backdrop__glow--b { width: 800px; height: 800px; bottom: -480px; left: -300px; background: radial-gradient(circle, rgba(212,15,40,.13), transparent 62%); }
-.backdrop__noise {
-  position: absolute; inset: 0; opacity: .035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* ==========================================================================
    Typography helpers
@@ -281,7 +259,7 @@ button, input, textarea { font: inherit; color: inherit; }
 @keyframes drip { to { transform: translateY(275%); } }
 
 /* Marquee */
-.marquee { position: relative; border-block: 1px solid var(--line); background: rgba(255,255,255,.012); overflow: hidden; padding: 20px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee { position: relative; border-block: 1px solid var(--line); overflow: hidden; padding: 20px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee__group { display: flex; align-items: center; gap: 40px; padding-right: 40px; }
 .marquee__item { display: inline-flex; align-items: center; gap: 40px; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 600; letter-spacing: -.02em; color: var(--muted); white-space: nowrap; }
@@ -819,13 +797,6 @@ button, input, textarea { font: inherit; color: inherit; }
 
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
-
-<div class="backdrop" aria-hidden="true">
-  <div class="backdrop__grid"></div>
-  <div class="backdrop__glow backdrop__glow--a"></div>
-  <div class="backdrop__glow backdrop__glow--b"></div>
-  <div class="backdrop__noise"></div>
-</div>
 
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
@@ -1464,8 +1435,6 @@ button, input, textarea { font: inherit; color: inherit; }
   /* ---------------- Nav: scrolled state, progress, parallax ---------------- */
   const nav = $('#nav');
   const progress = $('.progress');
-  const glowA = $('.backdrop__glow--a');
-  const glowB = $('.backdrop__glow--b');
   const timeline = $('#timeline');
   const fill = $('.timeline__fill');
   let ticking = false;
@@ -1475,10 +1444,6 @@ button, input, textarea { font: inherit; color: inherit; }
     const max = document.documentElement.scrollHeight - window.innerHeight;
     nav.classList.toggle('is-scrolled', y > 24);
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    if (!reduceMotion.matches) {
-      glowA.style.transform = `translate3d(0, ${y * 0.12}px, 0)`;
-      glowB.style.transform = `translate3d(0, ${y * -0.08}px, 0)`;
-    }
     if (timeline) {
       const r = timeline.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
